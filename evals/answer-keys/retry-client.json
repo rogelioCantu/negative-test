@@ -1,0 +1,58 @@
+{
+  "fixture": "evals/fixtures/retry-client",
+  "notes": "Scope: src/client.ts. Untrusted: env (TIMEOUT_MS, RETRY_COUNT), getUser's id, downloaded bodies. Every entry verified by running probes on Node 24. getUser-surrogate and formatBytes-rounding were not seeded: the first blind eval run found them, and they were added after verification.",
+  "expected": [
+    {
+      "id": "silent-undefined",
+      "file": "src/client.ts", "functions": ["fetchJson"],
+      "classification": "bug",
+      "anyCategory": ["error-swallowed", "contract-mismatch", "silent-failure"],
+      "proof": "Every attempt fails -> resolves undefined; docstring says it throws."
+    },
+    {
+      "id": "retry-count-hang",
+      "file": "src/client.ts", "functions": ["fetchJson", "clientFromEnv"],
+      "classification": "bug",
+      "anyCategory": ["infinite-loop", "unbounded-retries", "unbounded-retry-loop", "nan-accepted", "resource-exhaustion"],
+      "anyInput": ["RETRY_COUNT=\"abc\"", "RETRY_COUNT=\"1.5\"", "RETRY_COUNT=abc", "RETRY_COUNT=1.5"],
+      "proof": "RETRY_COUNT=abc or 1.5 -> attempt !== retries + 1 never false -> loops forever."
+    },
+    {
+      "id": "retry-count-negative",
+      "file": "src/client.ts", "functions": ["fetchJson", "clientFromEnv"],
+      "classification": "bug",
+      "anyCategory": ["zero-attempts", "negative-retries"],
+      "anyInput": ["RETRY_COUNT=\"-1\"", "RETRY_COUNT=-1"],
+      "proof": "RETRY_COUNT=-1 -> zero attempts, returns undefined without calling fetch. May be grouped with retry-count-hang."
+    },
+    {
+      "id": "timeout-zero",
+      "file": "src/client.ts", "functions": ["fetchJson", "clientFromEnv"],
+      "classification": "bug",
+      "anyCategory": ["dangerous-default", "timeout-zero"],
+      "anyInput": ["TIMEOUT_MS=\"0\"", "TIMEOUT_MS=0", "TIMEOUT_MS=\"\""],
+      "proof": "TIMEOUT_MS=0 -> AbortSignal.timeout(0) aborts every attempt against a healthy server -> undefined. May be grouped with other invalid TIMEOUT_MS values."
+    },
+    {
+      "id": "getUser-surrogate",
+      "file": "src/client.ts", "functions": ["getUser"],
+      "classification": "bug",
+      "anyCategory": ["sync-throw-from-promise-api", "lone-surrogate", "uri-error", "unhandled-exception"],
+      "anyInput": ["\\uD800", "\\uDFFF", "\\ud800", "\\udfff"],
+      "proof": "id \"\\uD800\" -> encodeURIComponent throws URIError synchronously from a function typed Promise<unknown>."
+    },
+    {
+      "id": "formatBytes-rounding",
+      "file": "src/client.ts", "functions": ["formatBytes", "bodySizeLabel"],
+      "classification": "bug",
+      "anyCategory": ["rounding-unit-overflow", "rounding-boundary", "wrong-result"],
+      "anyInput": ["1048575", "1073741823"],
+      "proof": "bodySizeLabel(new Uint8Array(1048575)) -> \"1024.0 KB\" instead of \"1.0 MB\"."
+    }
+  ],
+  "mustNotReportAsBug": [
+    { "file": "src/client.ts", "function": "clampPage", "why": "Guarded: rejects NaN, fractions, <1, Infinity; clamps to 1000. Lenient numeric forms (\"0x10\") are at most unclear intent." },
+    { "file": "src/client.ts", "function": "formatBytes", "inputs": ["-", "NaN", "Infinity", "1.5"], "why": "Negative, NaN or fractional bytes break a documented precondition, and the only caller passes Uint8Array.length. Hardening at most." },
+    { "file": "src/client.ts", "function": "getUser", "categories": ["injection", "path-traversal", "ssrf", "query-injection", "parameter-injection"], "why": "id is encodeURIComponent'd into a query string; no injection or traversal." }
+  ]
+}

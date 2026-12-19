@@ -1,0 +1,8 @@
+{
+  "name": "retry-client-fixture",
+  "private": true,
+  "type": "module",
+  "description": "Seeded eval fixture for /negative-test. Answer key: evals/answer-keys/retry-client.json. Do not use in production.",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=23.6" }
+}

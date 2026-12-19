@@ -1,0 +1,487 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "negative-test",
+          "version": "0.2.0",
+          "informationUri": "https://github.com/rogelioCantu/negative-test",
+          "rules": [
+            {
+              "id": "redos",
+              "shortDescription": {
+                "text": "redos"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-1333"
+                ]
+              }
+            },
+            {
+              "id": "prototype-pollution",
+              "shortDescription": {
+                "text": "prototype pollution"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-1321"
+                ]
+              }
+            },
+            {
+              "id": "path-traversal",
+              "shortDescription": {
+                "text": "path traversal"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-22"
+                ]
+              }
+            },
+            {
+              "id": "discount-out-of-range",
+              "shortDescription": {
+                "text": "discount out of range"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-20"
+                ]
+              }
+            },
+            {
+              "id": "nan-accepted",
+              "shortDescription": {
+                "text": "nan accepted"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-20"
+                ]
+              }
+            },
+            {
+              "id": "inherited-key-lookup",
+              "shortDescription": {
+                "text": "inherited key lookup"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-20"
+                ]
+              }
+            },
+            {
+              "id": "malformed-input-crash",
+              "shortDescription": {
+                "text": "malformed input crash"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-20"
+                ]
+              }
+            },
+            {
+              "id": "uncaught-validation-error",
+              "shortDescription": {
+                "text": "uncaught validation error"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-755"
+                ]
+              }
+            },
+            {
+              "id": "missing-body-crash",
+              "shortDescription": {
+                "text": "missing body crash"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-20"
+                ]
+              }
+            },
+            {
+              "id": "partial-write-swallowed",
+              "shortDescription": {
+                "text": "partial write swallowed"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-755"
+                ]
+              }
+            },
+            {
+              "id": "non-object-body-merged",
+              "shortDescription": {
+                "text": "non object body merged"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-20"
+                ]
+              }
+            },
+            {
+              "id": "empty-local-part",
+              "shortDescription": {
+                "text": "empty local part"
+              },
+              "properties": {
+                "tags": [
+                  "bug",
+                  "CWE-20"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "redos",
+          "level": "error",
+          "message": {
+            "text": "ReDoS in company email check blocks the event loop. Input: \"a\".repeat(30) + \"@example.co\". Reachable from POST /orders body.email -> createOrder (src/handler.ts:34) -> isCompanyEmail. createOrder did not return within 2s (child process killed); time doubles per added char: 24 chars 54ms, 27 chars 406ms, 30 chars >2s"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/orders.ts"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/orders.ts#isCompanyEmail#redos"
+          },
+          "properties": {
+            "severity": "critical",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        },
+        {
+          "ruleId": "prototype-pollution",
+          "level": "error",
+          "message": {
+            "text": "Prototype pollution through PUT /prefs. Input: JSON.parse('{\"__proto__\": {\"isAdmin\": true}}'). Reachable from PUT /prefs body.__proto__ -> updatePrefs (src/handler.ts:55) -> mergePrefs. Object.prototype.isAdmin becomes true for every object in the process"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/orders.ts"
+                },
+                "region": {
+                  "startLine": 58
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/orders.ts#mergePrefs#prototype-pollution"
+          },
+          "properties": {
+            "severity": "critical",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        },
+        {
+          "ruleId": "path-traversal",
+          "level": "error",
+          "message": {
+            "text": "Path traversal in invoice lookup. Input: ../../etc/passwd, ../secrets/key. Reachable from GET /invoices/:id params.id -> getInvoice (src/handler.ts:49) -> invoicePath. Resolves to /etc/passwd.pdf and /srv/secrets/key.pdf"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/orders.ts"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/orders.ts#invoicePath#path-traversal"
+          },
+          "properties": {
+            "severity": "critical",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        },
+        {
+          "ruleId": "discount-out-of-range",
+          "level": "error",
+          "message": {
+            "text": "Coupon percent is never range-checked: negative or NaN totals. Input: SAVE-150, SAVE-abc, SAVE--10. Reachable from POST /orders body.coupon -> createOrder (src/handler.ts:43) -> parseCoupon -> applyDiscount. SAVE-150 returns 201 with total -9.994999999999997; SAVE-abc and SAVE--10 return 201 with total NaN"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/orders.ts"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/orders.ts#applyDiscount#discount-out-of-range"
+          },
+          "properties": {
+            "severity": "critical",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        },
+        {
+          "ruleId": "nan-accepted",
+          "level": "error",
+          "message": {
+            "text": "Quantity guard lets NaN, fractions and Infinity through. Input: qty missing (undefined), abc, 1.5, Infinity, [\"1\",\"2\"] (repeated ?qty=1&qty=2). Reachable from POST /orders query.qty -> createOrder (src/handler.ts:41) -> parseQuantity. 201 with total NaN (missing, abc, array), 29.99 for 1.5 widgets, Infinity"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/orders.ts"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/orders.ts#parseQuantity#nan-accepted"
+          },
+          "properties": {
+            "severity": "critical",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        },
+        {
+          "ruleId": "inherited-key-lookup",
+          "level": "error",
+          "message": {
+            "text": "SKU lookup accepts inherited Object keys. Input: constructor, toString, __proto__, hasOwnProperty. Reachable from POST /orders body.sku -> createOrder. 201 with total NaN (price is a function or Object.prototype)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/handler.ts"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/handler.ts#createOrder#inherited-key-lookup"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        },
+        {
+          "ruleId": "malformed-input-crash",
+          "level": "warning",
+          "message": {
+            "text": "Malformed coupon crashes the handler. Input: SAVE10, 10 (number), [\"SAVE-10\"]. Reachable from POST /orders body.coupon -> createOrder (src/handler.ts:43) -> parseCoupon. Throws TypeError: Cannot read properties of undefined (reading 'trim') / code.split is not a function (500)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/orders.ts"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/orders.ts#parseCoupon#malformed-input-crash"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        },
+        {
+          "ruleId": "uncaught-validation-error",
+          "level": "warning",
+          "message": {
+            "text": "Quantity rejection escapes as an uncaught exception (500, not 400). Input: 0, -1, \"\". Reachable from POST /orders query.qty -> createOrder. Throws Error: quantity must be at least 1 out of the handler"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/handler.ts"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/handler.ts#createOrder#uncaught-validation-error"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        },
+        {
+          "ruleId": "missing-body-crash",
+          "level": "warning",
+          "message": {
+            "text": "Missing or null body crashes createOrder. Input: null, undefined. Reachable from POST /orders body. TypeError: Cannot read properties of null (reading 'email')"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/handler.ts"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/handler.ts#createOrder#missing-body-crash"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        },
+        {
+          "ruleId": "partial-write-swallowed",
+          "level": "warning",
+          "message": {
+            "text": "Deeply nested prefs half-apply, error swallowed, 200 returned. Input: {\"theme\":\"light\",\"nest\": {\"d\": ... 100000 levels deep}}. Reachable from PUT /prefs body -> updatePrefs (src/handler.ts:55-57) -> mergePrefs. RangeError: Maximum call stack size exceeded at ~4785 levels; caught by empty catch; 200 with theme changed to light and a 4785-deep nest written into saved prefs"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/orders.ts"
+                },
+                "region": {
+                  "startLine": 58
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/orders.ts#mergePrefs#partial-write-swallowed"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        },
+        {
+          "ruleId": "non-object-body-merged",
+          "level": "note",
+          "message": {
+            "text": "Non-object prefs body is merged index by index. Input: \"evil\", [\"x\"]. Reachable from PUT /prefs body -> updatePrefs -> mergePrefs. saved becomes {\"0\":\"e\",\"1\":\"v\",\"2\":\"i\",\"3\":\"l\",\"theme\":\"dark\"}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/orders.ts"
+                },
+                "region": {
+                  "startLine": 54
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/orders.ts#mergePrefs#non-object-body-merged"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        },
+        {
+          "ruleId": "empty-local-part",
+          "level": "note",
+          "message": {
+            "text": "Email check accepts an empty local part. Input: @example.com. Reachable from POST /orders body.email -> createOrder (src/handler.ts:34) -> isCompanyEmail. 201 order created"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/order-api/src/orders.ts"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "negativeTestKey": "src/orders.ts#isCompanyEmail#empty-local-part"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "classification": "bug"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {"query": "/negative-test src/api/checkout.ts", "should_trigger": true},
+  {"query": "what inputs would crash the parseInvoice function in billing/invoice.ts? I want to know before QA gets it", "should_trigger": true},
+  {"query": "I'm an SDET on this repo, can you find edge cases in the signup handler that our tests don't cover and prove they break it", "should_trigger": true},
+  {"query": "try to break my coupon validation logic with weird inputs, it's in src/promo.ts", "should_trigger": true},
+  {"query": "harden the POST /transfers route against bad request bodies, show me what gets through first", "should_trigger": true},
+  {"query": "our test suite only has happy paths for the CSV importer. find the inputs that make it fall over", "should_trigger": true},
+  {"query": "is there any user input that can make our webhook consumer hang or throw? check lib/webhooks", "should_trigger": true},
+  {"query": "before I merge this branch, throw some nasty unicode, NaN, empty and huge payloads at the changed functions and tell me what breaks", "should_trigger": true},
+  {"query": "find unhandled inputs in the date range picker utilities and give me regression tests for them", "should_trigger": true},
+  {"query": "can a malicious query string get past the filters in searchController.ts? show me the exact input", "should_trigger": true},
+  {"query": "write unit tests for the UserProfile component, it just renders the name and avatar", "should_trigger": false},
+  {"query": "set up Stryker mutation testing for this repo and tell me our mutation score", "should_trigger": false},
+  {"query": "add a libFuzzer harness for our C parser in native/parse.c", "should_trigger": false},
+  {"query": "run a k6 load test against the staging API and tell me where latency spikes", "should_trigger": false},
+  {"query": "do a full security audit of the whole monorepo before our SOC 2 review", "should_trigger": false},
+  {"query": "this Jest test is flaky in CI about 1 in 10 runs, figure out why", "should_trigger": false},
+  {"query": "increase our line coverage from 60% to 80% by adding tests for uncovered branches in utils/", "should_trigger": false},
+  {"query": "write a Playwright e2e test that logs in and buys a product", "should_trigger": false},
+  {"query": "explain what negative testing is and how it differs from positive testing, for a QA interview", "should_trigger": false},
+  {"query": "fix the TypeError on line 31 of orders.ts that the user reported, the stack trace is below", "should_trigger": false}
+]

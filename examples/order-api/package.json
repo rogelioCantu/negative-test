@@ -1,0 +1,8 @@
+{
+  "name": "order-api-example",
+  "private": true,
+  "type": "module",
+  "description": "Deliberately buggy example for /negative-test. Do not use in production.",
+  "scripts": { "test": "node --test", "probe": "node --test probes.ts" },
+  "engines": { "node": ">=23.6" }
+}

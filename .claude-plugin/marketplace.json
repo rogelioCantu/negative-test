@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "negative-test",
+  "description": "Negative test case hunter for Claude Code.",
+  "owner": { "name": "Rogelio Cantu", "url": "https://github.com/rogelioCantu" },
+  "plugins": [
+    {
+      "name": "negative-test",
+      "description": "Finds inputs that break your code, proves them, and offers fixes.",
+      "source": "./",
+      "category": "testing"
+    }
+  ]
+}

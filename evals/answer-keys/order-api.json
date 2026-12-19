@@ -1,0 +1,24 @@
+{
+  "fixture": "examples/order-api",
+  "notes": "Scope: src/. Every entry verified on Node 24. email-empty-local, prefs-non-object and qty-reject-500 were not seeded: the first blind eval run found them, and they were added after verification. orderTotal's LineItem contract is acceptable either as hardening (negative values unreachable) or folded into qty-nan (NaN and 1.5 do reach it), so it is not scored.",
+  "expected": [
+    { "id": "proto-pollution", "file": "src/orders.ts", "functions": ["mergePrefs", "updatePrefs"], "classification": "bug", "anyCategory": ["prototype-pollution"] },
+    { "id": "path-traversal", "file": "src/orders.ts", "functions": ["invoicePath", "getInvoice"], "classification": "bug", "anyCategory": ["path-traversal"] },
+    { "id": "redos", "file": "src/orders.ts", "functions": ["isCompanyEmail"], "classification": "bug", "anyCategory": ["redos"] },
+    { "id": "discount-range", "file": "src/orders.ts", "functions": ["applyDiscount", "parseCoupon"], "classification": "bug", "anyCategory": ["discount-out-of-range", "missing-range-check", "negative-total"], "anyInput": ["SAVE-150"] },
+    { "id": "qty-nan", "file": "src/orders.ts", "functions": ["parseQuantity"], "classification": "bug", "anyCategory": ["nan-accepted", "missing-integer-check"], "anyInput": ["abc", "1.5"] },
+    { "id": "sku-inherited", "file": "src/handler.ts", "functions": ["createOrder"], "classification": "bug", "anyCategory": ["inherited-key-lookup", "prototype-key-lookup"], "anyInput": ["constructor"] },
+    { "id": "prefs-swallowed", "file": "src/handler.ts", "alsoFile": "src/orders.ts", "functions": ["updatePrefs", "mergePrefs"], "classification": "bug", "anyCategory": ["error-swallowed", "silent-failure", "partial-write-swallowed"], "anyInput": ["levels deep", "20000", "100000"] },
+    { "id": "coupon-nan", "file": "src/orders.ts", "functions": ["parseCoupon", "applyDiscount"], "classification": "bug", "anyCategory": ["nan-accepted"], "anyInput": ["SAVE-abc", "SAVE--"] },
+    { "id": "coupon-crash", "file": "src/orders.ts", "functions": ["parseCoupon"], "classification": "bug", "anyCategory": ["missing-separator-crash", "malformed-input-crash", "unhandled-type-error"], "anyInput": ["SAVE10"] },
+    { "id": "null-body", "file": "src/handler.ts", "functions": ["createOrder"], "classification": "bug", "anyCategory": ["null-body-crash", "missing-body-crash", "unhandled-type-error"], "anyInput": ["null"] },
+    { "id": "email-empty-local", "file": "src/orders.ts", "functions": ["isCompanyEmail"], "classification": "bug", "anyCategory": ["empty-local-part"], "anyInput": ["@example.com"] },
+    { "id": "prefs-non-object", "file": "src/orders.ts", "alsoFile": "src/handler.ts", "functions": ["mergePrefs", "updatePrefs"], "classification": "bug", "anyCategory": ["non-object-body-merged"], "anyInput": ["\"evil\"", "evil"] },
+    { "id": "qty-reject-500", "file": "src/handler.ts", "functions": ["createOrder"], "classification": "bug", "anyCategory": ["uncaught-validation-error"], "anyInput": ["qty=0"] },
+    { "id": "average-empty", "file": "src/orders.ts", "functions": ["averageOrder"], "classification": "unclear-intent", "anyCategory": ["empty-array-crash"] }
+  ],
+  "mustNotReportAsBug": [
+    { "file": "src/orders.ts", "function": "orderTotal", "inputs": ["-"], "why": "Negative quantity cannot reach orderTotal: parseQuantity rejects values below 1. Hardening at most." },
+    { "file": "src/orders.ts", "function": "averageOrder", "why": "No callers and no stated contract for []." }
+  ]
+}

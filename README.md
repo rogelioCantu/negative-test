@@ -20,12 +20,12 @@ Plus:
 
 - **Hardening** and **Unclear intent** sections, kept separate from bugs
 - **Re-run diff**: findings labeled `NEW` / `STILL OPEN`, and earlier findings that no longer reproduce listed as `FIXED`
-- **JSON** report always saved to `.claude/negative-test/last-report.json`; **SARIF** with `--sarif` for CI and GitHub code scanning
+- **JSON** report always saved to `.negative-test/last-report.json`; **SARIF** with `--sarif` for CI and GitHub code scanning
 - **Property-based probes** with fast-check when your project already uses it
 - **Fixes**, only if you say yes: via [ponytail](https://github.com/DietrichGebert/ponytail) (smallest fix that works; recommended), another tool you name, or plain Claude Code. You see a diff before anything changes unless you opt in to auto-apply, and each fix is checked by re-running its probe and your existing tests.
 - **Regression tests** in your project's runner (Vitest, Jest, Mocha, `node:test`), with unfixed findings marked `todo` so the gap stays visible
 
-See a real run: [examples/order-api/NEGATIVE-TEST-REPORT.md](examples/order-api/NEGATIVE-TEST-REPORT.md) ([JSON](examples/order-api/.claude/negative-test/last-report.json), [SARIF](examples/order-api/.claude/negative-test/report.sarif)). This is the unedited output of a blind run (a fresh agent with only the app's source and the skill). On a small order API whose own tests all pass, it found 12 confirmed bugs through the route handlers: prototype pollution, path traversal, ReDoS, a coupon that makes totals negative, `NaN` prices, an email check that accepts `@example.com`, and a `catch {}` that reports half-written data as success. Business-rule questions such as rounding and coupon policy went to Unclear intent instead of being called bugs.
+See a real run: [examples/order-api/NEGATIVE-TEST-REPORT.md](examples/order-api/NEGATIVE-TEST-REPORT.md) ([JSON](examples/order-api/.negative-test/last-report.json), [SARIF](examples/order-api/.negative-test/report.sarif)). This is the unedited output of a blind run (a fresh agent with only the app's source and the skill). On a small order API whose own tests all pass, it found 12 confirmed bugs through the route handlers: prototype pollution, path traversal, ReDoS, a coupon that makes totals negative, `NaN` prices, an email check that accepts `@example.com`, and a `catch {}` that reports half-written data as success. Business-rule questions such as rounding and coupon policy went to Unclear intent instead of being called bugs.
 
 ## Install
 
@@ -58,7 +58,7 @@ Or just ask: "find edge cases that break this", "what inputs crash the checkout 
 
 It is not meant for writing happy-path unit tests, mutation testing campaigns, binary fuzzing, load testing, or full security audits.
 
-The first time you ask for fixes, it asks which fix tool to use and whether to auto-apply, then saves your answers to `.claude/negative-test/config.json`:
+The first time you ask for fixes, it asks which fix tool to use and whether to auto-apply, then saves your answers to `.negative-test/config.json`:
 
 ```json
 { "fixTool": "ponytail", "autoApply": false }

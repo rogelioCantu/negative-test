@@ -14,7 +14,8 @@ Work in this order. Load each reference file when its step starts.
 
 - Argument given (path, file, `file:functionName`): that is the scope.
 - `--diff` or no argument: use changed files (`git diff --name-only HEAD`, plus staged). If there is no git or no diff, ask the user what to test. Do not scan a whole repo silently; if the scope is over ~30 source files, list the entry points you found and ask which to start with.
-- Read `.claude/negative-test/config.json` (fix preferences, step 9) and `.claude/negative-test/last-report.json` (previous run, step 8) from the project root if they exist.
+- Read `.negative-test/config.json` (fix preferences, step 9) and `.negative-test/last-report.json` (previous run, step 8) from the project root if they exist.
+- Keep all of the skill's own files in `.negative-test/` at the project root, never under `.claude/`: Claude Code protects that folder, so writes there need extra permission. The first time you create `.negative-test/`, tell the user they can commit `config.json` to share preferences, or add the folder to `.gitignore`.
 
 ## 2. Map inputs and trust boundaries
 
@@ -87,8 +88,8 @@ Every finding cites the source of its expectation (a quote with `file:line`, a t
 Use [references/report-format.md](references/report-format.md):
 
 - Markdown report to the user: bugs ordered by severity, then a Hardening section and an Unclear intent section.
-- Always save the JSON form to `.claude/negative-test/last-report.json` (create the folder if needed).
-- With `--sarif`, also write `.claude/negative-test/report.sarif` for CI and GitHub code scanning.
+- Always save the JSON form to `.negative-test/last-report.json` (create the folder if needed).
+- With `--sarif`, also write `.negative-test/report.sarif` for CI and GitHub code scanning.
 - If a previous `last-report.json` existed, label every finding `NEW` or `STILL OPEN`, and list previous findings that no longer reproduce as `FIXED`.
 
 End with the counts and the question in step 9. Change no source code before the user answers.
@@ -97,7 +98,7 @@ End with the counts and the question in step 9. Change no source code before the
 
 Ask: **"Want me to fix these? (all / pick numbers / no)"**. If no, go to step 10. Fix bugs by default; fix hardening items only if the user picks them; never "fix" an unclear-intent item until the user has said what the intended behavior is.
 
-If yes, and `.claude/negative-test/config.json` has no `fixTool` yet (first run), ask once, offering three options:
+If yes, and `.negative-test/config.json` has no `fixTool` yet (first run), ask once, offering three options:
 
 1. **ponytail** (recommended): smallest fix that fully solves it. Check whether it is installed (the `ponytail` skill is in your available skills list, or `ponytail` appears in `~/.claude/plugins/installed_plugins.json`). If not, show the install commands and wait for the user to install it or pick another option:
    ```
@@ -112,7 +113,7 @@ Also on the first run, ask: **"Auto-apply fixes on future runs, or always show d
 Save both answers and tell the user they can edit or delete the file:
 
 ```json
-// .claude/negative-test/config.json
+// .negative-test/config.json
 { "fixTool": "ponytail", "autoApply": false }
 ```
 

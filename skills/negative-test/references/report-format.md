@@ -1,6 +1,6 @@
 # Report format
 
-Three forms of the same findings: Markdown for the user (always), JSON saved to `.claude/negative-test/last-report.json` (always), and SARIF with `--sarif`.
+Three forms of the same findings: Markdown for the user (always), JSON saved to `.negative-test/last-report.json` (always), and SARIF with `--sarif`.
 
 ## Markdown
 
@@ -56,7 +56,7 @@ Rules:
 - **Grouping:** one finding per missing check, i.e. per fix. List every input that the same fix would stop, and if they cause different outcomes (one hangs, one makes zero attempts), describe each in What happens. Different missing checks at different lines are separate findings, even if they look alike.
 - Omit the "NEW / STILL OPEN" labels and the "Fixed since last run" section on a first run.
 
-## JSON (`.claude/negative-test/last-report.json`)
+## JSON (`.negative-test/last-report.json`)
 
 ```json
 {
@@ -102,7 +102,7 @@ Rules:
 - `fixedSinceLastRun`: previous findings (copied with their `key` and `title`) whose probe now passes.
 - Paths are relative to the project root.
 
-## SARIF (`--sarif`, `.claude/negative-test/report.sarif`)
+## SARIF (`--sarif`, `.negative-test/report.sarif`)
 
 SARIF 2.1.0, one run. Include bugs and hardening items; leave out unclear-intent items.
 

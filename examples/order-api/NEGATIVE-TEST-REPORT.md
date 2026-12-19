@@ -10,7 +10,7 @@ probes.ts in this folder holds the maintainer's verification probes for the answ
 
 Scanned 2 source files (src/handler.ts, src/orders.ts; src/orders.test.ts read for existing coverage). Found 9 inputs, 8 of them untrusted: POST /orders `query.qty`, `body`, `body.sku`, `body.email` and `body.coupon`; GET /invoices/:id `params.id`; PUT /prefs `body`. The internal-only input is `averageOrder`, which nothing calls. Probes ran with `node --test` (Node 24.24.0), and every untrusted finding was probed through its handler. fast-check is not installed, so the probes use hand-picked inputs.
 
-Machine-readable forms: [.claude/negative-test/last-report.json](.claude/negative-test/last-report.json) and [.claude/negative-test/report.sarif](.claude/negative-test/report.sarif).
+Machine-readable forms: [.negative-test/last-report.json](.negative-test/last-report.json) and [.negative-test/report.sarif](.negative-test/report.sarif).
 
 ### Bugs
 

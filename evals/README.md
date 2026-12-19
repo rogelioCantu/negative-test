@@ -23,11 +23,11 @@ Answer keys grow: when a run finds a real bug the key lacks, verify it by hand, 
 
 To run one:
 
-1. Copy the fixture to a temp folder (so the run cannot see this answer key or other reports), and delete any `.claude/negative-test/` folder in the copy.
+1. Copy the fixture to a temp folder (so the run cannot see this answer key or other reports), and delete any `.negative-test/` folder in the copy.
 2. Open Claude Code in the copy with the skill installed and run `/negative-test src`. Answer "no" to fixes.
 3. Score it:
    ```
-   node evals/score.mjs evals/answer-keys/retry-client.json /path/to/copy/.claude/negative-test/last-report.json
+   node evals/score.mjs evals/answer-keys/retry-client.json /path/to/copy/.negative-test/last-report.json
    ```
 
 The scorer prints found, missed, misclassified (e.g. a hardening item reported as a bug), false positives on decoys, and extra findings to review by hand. It exits 1 on any miss, misclassification or false positive.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Scores a /negative-test JSON report against an answer key.
-// Usage: node evals/score.mjs evals/answer-keys/<fixture>.json <fixture>/.claude/negative-test/last-report.json
+// Usage: node evals/score.mjs evals/answer-keys/<fixture>.json <fixture>/.negative-test/last-report.json
 //
 // An expected item is found when a finding has the same file, a function in its `functions`,
 // and either a category in `anyCategory` or an input containing one of `anyInput`.

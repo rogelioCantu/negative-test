@@ -70,7 +70,7 @@ Read [references/probes.md](references/probes.md) and follow it. In short:
 - Make probes deterministic: fake timers, fixed seeds, stubbed network.
 - Check every failing probe failed **for the predicted reason** (the assertion you wrote, not an import error, typo, or timeout in setup).
 - Probe untrusted paths through the boundary function (the handler), not only the inner function, so reachability is proven.
-- Run, read the output, delete the probe files.
+- Write, run and delete probes as three separate steps (Write tool, a plain test command, `rm`), never one chained shell script.
 - Mark each finding **CONFIRMED** (probe failed for the predicted reason) or **SUSPECTED** (could not run, say why). A probe that passes means no finding.
 
 ## 7. Triage

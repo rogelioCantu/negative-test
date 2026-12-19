@@ -1,6 +1,6 @@
 {
   "name": "negative-test",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "SDET skill: finds negative test cases that break your code, shows the input and file:line, proves it with a test, and offers the smallest fix.",
   "author": { "name": "Rogelio Cantu", "url": "https://github.com/rogelioCantu" },
   "homepage": "https://github.com/rogelioCantu/negative-test",

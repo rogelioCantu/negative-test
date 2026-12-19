@@ -10,8 +10,18 @@ A probe is a throwaway test that asserts the **correct** behavior. If it fails f
 
 ## Where probes live
 
-- Prefer the OS temp dir with absolute imports into the project.
+- Prefer a fixed folder in the OS temp dir, e.g. `<tmpdir>/negative-test-probes/`, with absolute imports into the project. Get `<tmpdir>` once with `node -p "require('os').tmpdir()"`. Use a fixed path, not `mktemp`: each step below is a separate command, so a shell variable from one step is gone in the next.
 - If the runner or path aliases require probes inside the project, name them `*.negative-probe.test.*` and delete them when done.
+
+## Run probes in three separate steps
+
+Each step is its own small, plain action, so the user's permission rules can allow it and they are not asked to approve one long script:
+
+1. **Write** each probe file with the file-writing tool (Write), not with `cat <<EOF`, `echo >` or `printf >` in the shell.
+2. **Run** it with a plain test command and nothing chained: `node --test /abs/path/discount.negative-probe.test.ts`, `npx vitest run <file>`, `npx jest <file>`. No `&&`, `;`, pipes, `$(...)` or heredocs. If the output is long, read it as it is rather than piping it through `grep`.
+3. **Delete** the probe files as a separate command at the end: `rm /abs/path/discount.negative-probe.test.ts` (name the files; avoid `rm -rf` on a computed path).
+
+Re-run step 2 as often as needed while fixing probe bugs; delete only when you are done.
 
 ## Probe the path, not just the function
 
